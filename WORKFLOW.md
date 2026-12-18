@@ -20,7 +20,7 @@ Every arrow means a file-based handoff. A stage may not silently replace the out
 
 ## Platform adapters
 
-- Hermes uses project slash skills in `.hermes/skills/`; after trust and a fresh session, invoke `/faustyna-interview <project-id>` or any individual `/faustyna-*` stage.
+- Hermes loads project skills from `.hermes/skills/`; after `hermes skills trust .` and a fresh session, request a skill by name in a normal message, for example: `Use the faustyna-interview skill for project <project-id>. Start the full interview now.` Hermes does not expose project skills as custom `/faustyna-*` commands.
 - Claude Code uses `.claude/skills/`; invoke `/faustyna-interview <project-id>` or any individual `/faustyna-*` stage.
 - OpenCode uses `.opencode/commands/` for the `/faustyna-*` commands and `.agents/skills/faustyna-workflow/` as their portable implementation.
 - Cursor discovers `.cursor/skills/` and `.agents/skills/`; use its `/` skill menu to select `faustyna-interview` or another `faustyna-*` skill.

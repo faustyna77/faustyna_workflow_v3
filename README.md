@@ -2,7 +2,7 @@
 
 Project-local, portable workflow for turning either a public product inspiration or a guided discovery interview into an original product, verified implementation, and deployment record.
 
-The portable source of truth is `.agents/skills/faustyna-workflow/SKILL.md`; `WORKFLOW.md` documents its lifecycle. Hermes-specific slash-command adapters live in `.hermes/skills/`.
+The portable source of truth is `.agents/skills/faustyna-workflow/SKILL.md`; `WORKFLOW.md` documents its lifecycle. Hermes-specific skill adapters live in `.hermes/skills/`.
 
 ## Portable flow
 
@@ -21,20 +21,20 @@ In a skills-compatible host, invoke the portable skill with a stage and project 
 
 ## Hermes adapters
 
-Hermes has short slash-command adapters for every workflow stage:
+Hermes has a project skill for every workflow stage:
 
-1. `/faustyna-start <project-id> [public-url]`
-2. `/faustyna-research <project-id>`
-3. `/faustyna-shape <project-id>`
-4. `/faustyna-design <project-id>`
-5. `/faustyna-stack <project-id>`
-6. `/faustyna-plan <project-id>`
-7. `/faustyna-bootstrap <project-id> [application-workspace]`
-8. `/faustyna-implement <project-id> [phase]`
-9. `/faustyna-verify <project-id>`
-10. `/faustyna-deploy <project-id>`
-11. `/faustyna-autopilot <project-id> [input-file]` — orchestrator, not a lifecycle stage
-12. `/faustyna-interview <project-id>` — single entry point: interview, input contract, and workflow orchestration
+1. `faustyna-start <project-id> [public-url]`
+2. `faustyna-research <project-id>`
+3. `faustyna-shape <project-id>`
+4. `faustyna-design <project-id>`
+5. `faustyna-stack <project-id>`
+6. `faustyna-plan <project-id>`
+7. `faustyna-bootstrap <project-id> [application-workspace]`
+8. `faustyna-implement <project-id> [phase]`
+9. `faustyna-verify <project-id>`
+10. `faustyna-deploy <project-id>`
+11. `faustyna-autopilot <project-id> [input-file]` — orchestrator, not a lifecycle stage
+12. `faustyna-interview <project-id>` — single entry point: interview, input contract, and workflow orchestration
 
 The portable `/faustyna-workflow` skill uses the same ten stages.
 
@@ -48,10 +48,16 @@ From the root of a project, install the complete workflow for Hermes with one co
 npx skills add faustyna77/faustyna_workflow_v3 --skill 'faustyna-*' --agent hermes-agent --copy -y
 ```
 
-It installs all 13 skills, including `/faustyna-interview`, `/faustyna-autopilot`, and every lifecycle stage. Start a fresh Hermes session, then run:
+It installs all 13 skills, including `faustyna-interview`, `faustyna-autopilot`, and every lifecycle stage. Trust the project once, then start a fresh Hermes session:
+
+```bash
+hermes skills trust .
+```
+
+In Hermes, project skills are not custom slash commands: slash completion only lists Hermes built-ins. Send this normal message instead:
 
 ```text
-/faustyna-interview <project-id>
+Use the faustyna-interview skill for project <project-id>. Start the full interview now.
 ```
 
 The command uses the open `skills` CLI and requires Node.js 22.20 or later. For another supported host, replace `hermes-agent` with its agent ID, for example `claude-code`, `opencode`, `cursor`, or `codex`.
@@ -81,7 +87,7 @@ Do not copy secrets into the workflow files. Configure credentials with each hos
 
 | Agent | Native installation | Start the workflow |
 |---|---|---|
-| Hermes | `.hermes/skills/` | Run `hermes skills trust`, start a fresh session, then `/faustyna-interview <project-id>`. Every `/faustyna-*` stage is also available. |
+| Hermes | `.hermes/skills/` | Run `hermes skills trust .`, start a fresh session, then send `Use the faustyna-interview skill for project <project-id>. Start the full interview now.` Hermes does not expose project skills as custom `/faustyna-*` commands. |
 | Claude Code | `.claude/skills/` | Start or restart Claude Code, then run `/faustyna-interview <project-id>`. Every `/faustyna-*` stage is also available. |
 | OpenCode | `.opencode/commands/` plus `.agents/skills/faustyna-workflow/` | Start or reload OpenCode, then run `/faustyna-interview <project-id>`. The command loads the portable workflow skill; every stage command is also available. |
 | Cursor | `.cursor/skills/` plus `.agents/skills/faustyna-workflow/` | In Agent chat type `/`, search for `faustyna-interview`, select it, and provide the project ID. The other `faustyna-*` skills appear the same way. |
@@ -89,17 +95,17 @@ Do not copy secrets into the workflow files. Configure credentials with each hos
 
 ## Recommended: full-interview entry point
 
-For a new product, start the complete process with one command:
+For a new product, send this message:
 
-`/faustyna-interview <project-id>`
+`Use the faustyna-interview skill for project <project-id>. Start the full interview now.`
 
 This is the single entry point. It asks one complete, structured interview; generates `context/projects/<project-id>/workflow-input.md` and `interview.md`; then runs autopilot through the normal contracts: intake, research, product brief, design brief, technical foundation, plan, bootstrap, implementation, verification, and deployment. It does not repeat answered questions. It stops only for a missing or contradictory required decision, a failed quality gate, or a deployment target that is not an exact authorized test/staging match.
 
 ## Brief-first autopilot
 
-To bypass the interview only when the complete input is already known, copy `context/templates/workflow-input.md` to `context/projects/<project-id>/workflow-input.md`, fill it with the product decisions, then run:
+To bypass the interview only when the complete input is already known, copy `context/templates/workflow-input.md` to `context/projects/<project-id>/workflow-input.md`, fill it with the product decisions, then send:
 
-`/faustyna-autopilot <project-id>`
+`Use the faustyna-autopilot skill for project <project-id>.`
 
 The autopilot creates the usual artifacts from `start` through `plan` without repeating answered questions. With `scope: through-verify` plus explicit bootstrap and implementation authorization in the input, it can continue through tests and verification. With `scope: through-deploy`, it auto-deploys only an exact authorized test/staging target; production, a mismatch, missing data, or a new paid service require a current confirmation. Its run record is `autopilot-log.md`.
 
@@ -173,6 +179,6 @@ on_deployment_mismatch: stop
 
 Run Hermes from this directory and trust the repository skills once:
 
-`hermes skills trust`
+`hermes skills trust .`
 
-Then start a fresh Hermes session. Project-local skills are discovered from `.hermes/skills/` and become slash commands.
+Then start a fresh Hermes session. Project-local skills are discovered from `.hermes/skills/`; request them by name in a normal message, not as a custom slash command.

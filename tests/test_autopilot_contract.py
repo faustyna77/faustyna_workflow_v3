@@ -28,7 +28,7 @@ class AutopilotContractTests(unittest.TestCase):
     def test_readme_explains_autopilot_usage(self):
         content = (ROOT / "README.md").read_text()
 
-        self.assertIn("/faustyna-autopilot", content)
+        self.assertIn("Use the faustyna-autopilot skill", content)
         self.assertIn("workflow-input.md", content)
         self.assertIn("## Complete `workflow-input.md` contract", content)
         self.assertIn("## Source", content)

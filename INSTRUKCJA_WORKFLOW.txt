@@ -6,11 +6,15 @@ W katalogu głównym nowego projektu uruchom:
 
   npx skills add faustyna77/faustyna_workflow_v3 --skill 'faustyna-*' --agent hermes-agent --copy -y
 
-Polecenie instaluje 13 skilli workflow, w tym `/faustyna-interview`, `/faustyna-autopilot` oraz wszystkie etapy. Wymaga Node.js 22.20 lub nowszego.
+Polecenie instaluje 13 skilli workflow, w tym `faustyna-interview`, `faustyna-autopilot` oraz wszystkie etapy. Wymaga Node.js 22.20 lub nowszego.
 
-Uruchom nową sesję Hermes i wpisz:
+Następnie z katalogu projektu wykonaj:
 
-  /faustyna-interview <project-id>
+  hermes skills trust .
+
+Uruchom nową sesję Hermes. Nie wpisuj `/faustyna-interview`: Hermes nie tworzy custom slash-commandów dla projektowych skilli, dlatego nie pojawią się po wpisaniu `/`. Wyślij zwykłą wiadomość:
+
+  Use the faustyna-interview skill for project <project-id>. Start the full interview now.
 
 Dla Claude Code, OpenCode, Cursor lub Codex zamień `hermes-agent` odpowiednio na `claude-code`, `opencode`, `cursor` albo `codex`.
 
@@ -33,7 +37,7 @@ Z katalogu głównego projektu, w którym chcesz użyć workflow, wykonaj:
 
 3. CO ZALEŻY OD WYBRANEGO AGENTA
 
-- Hermes: uruchom `hermes skills trust`, rozpocznij nową sesję i użyj `/faustyna-interview <project-id>`; wszystkie `/faustyna-*` są dostępne.
+- Hermes: uruchom `hermes skills trust .`, rozpocznij nową sesję i wyślij: `Use the faustyna-interview skill for project <project-id>. Start the full interview now.` Projektowe skille nie są custom slash-commandami.
 - Claude Code: po restarcie użyj `/faustyna-interview <project-id>`; adaptery w `.claude/skills/` udostępniają wszystkie etapy po slashu.
 - OpenCode: użyj `/faustyna-interview <project-id>`; komendy w `.opencode/commands/` ładują portable core z `.agents/skills/faustyna-workflow/`.
 - Cursor: w Agent chat wpisz `/`, wyszukaj `faustyna-interview`, wybierz skill i podaj project-id; pozostałe skille działają tak samo.

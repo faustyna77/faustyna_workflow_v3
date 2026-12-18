@@ -50,7 +50,7 @@ class InterviewWorkflowContractTests(unittest.TestCase):
     def test_readme_documents_single_skill_entrypoint(self):
         content = (ROOT / "README.md").read_text()
 
-        self.assertIn("/faustyna-interview", content)
+        self.assertIn("Use the faustyna-interview skill", content)
         self.assertIn("single entry point", content)
         self.assertIn("workflow-input.md", content)
         self.assertIn("## Quick start — one command", content)
