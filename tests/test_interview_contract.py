@@ -53,6 +53,10 @@ class InterviewWorkflowContractTests(unittest.TestCase):
         self.assertIn("/faustyna-interview", content)
         self.assertIn("single entry point", content)
         self.assertIn("workflow-input.md", content)
+        self.assertIn("## Installation in an existing project", content)
+        self.assertIn(".hermes/skills", content)
+        self.assertIn(".agents/skills/faustyna-workflow", content)
+        self.assertIn("context/templates/workflow-input.md", content)
 
 
 if __name__ == "__main__":
