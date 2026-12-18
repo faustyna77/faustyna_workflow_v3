@@ -40,6 +40,37 @@ The portable `/faustyna-workflow` skill uses the same ten stages.
 
 Each project has durable artifacts in `context/projects/<project-id>/`. The workflow stops after every normal stage so the user can review and approve the next decision.
 
+## Installation in an existing project
+
+From the root of the project where you want to use the workflow, install the portable core, the input template, and every native adapter:
+
+```bash
+WORKFLOW_TMP="$(mktemp -d)"
+git clone --depth 1 https://github.com/faustyna77/faustyna_workflow_v3.git "$WORKFLOW_TMP"
+
+mkdir -p .hermes .claude .opencode .cursor .agents/skills context/templates
+cp -R "$WORKFLOW_TMP/.hermes/skills" .hermes/
+cp -R "$WORKFLOW_TMP/.claude/skills" .claude/
+cp -R "$WORKFLOW_TMP/.opencode/commands" .opencode/
+cp -R "$WORKFLOW_TMP/.cursor/skills" .cursor/
+cp -R "$WORKFLOW_TMP/.agents/skills/faustyna-workflow" .agents/skills/
+cp "$WORKFLOW_TMP/context/templates/workflow-input.md" context/templates/
+
+rm -rf "$WORKFLOW_TMP"
+```
+
+Do not copy secrets into the workflow files. Configure credentials with each host's secure mechanism or deployment provider vault.
+
+### Agent-specific invocation
+
+| Agent | Native installation | Start the workflow |
+|---|---|---|
+| Hermes | `.hermes/skills/` | Run `hermes skills trust`, start a fresh session, then `/faustyna-interview <project-id>`. Every `/faustyna-*` stage is also available. |
+| Claude Code | `.claude/skills/` | Start or restart Claude Code, then run `/faustyna-interview <project-id>`. Every `/faustyna-*` stage is also available. |
+| OpenCode | `.opencode/commands/` plus `.agents/skills/faustyna-workflow/` | Start or reload OpenCode, then run `/faustyna-interview <project-id>`. The command loads the portable workflow skill; every stage command is also available. |
+| Cursor | `.cursor/skills/` plus `.agents/skills/faustyna-workflow/` | In Agent chat type `/`, search for `faustyna-interview`, select it, and provide the project ID. The other `faustyna-*` skills appear the same way. |
+| Codex CLI / ChatGPT Codex | `.agents/skills/faustyna-workflow/` | Use `/skills` to select `faustyna-workflow`, then request `interview <project-id>`. Codex uses its own skill selector rather than a guaranteed custom slash-command. |
+
 ## Recommended: full-interview entry point
 
 For a new product, start the complete process with one command:

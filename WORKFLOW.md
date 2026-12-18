@@ -20,10 +20,13 @@ Every arrow means a file-based handoff. A stage may not silently replace the out
 
 ## Platform adapters
 
-- Hermes can use project skills in `.hermes/skills/` and the portable skill in `.agents/skills/`.
-- OpenCode discovers `.agents/skills/` project skills.
-- Herdr is an agent workspace/orchestrator, not the reasoning agent. Run a skills-compatible agent inside Herdr; that agent loads the portable skill.
-- Any agent without Agent Skills support can still follow this file and the artifact contracts when its project instructions explicitly point to it.
+- Hermes uses project slash skills in `.hermes/skills/`; after trust and a fresh session, invoke `/faustyna-interview <project-id>` or any individual `/faustyna-*` stage.
+- Claude Code uses `.claude/skills/`; invoke `/faustyna-interview <project-id>` or any individual `/faustyna-*` stage.
+- OpenCode uses `.opencode/commands/` for the `/faustyna-*` commands and `.agents/skills/faustyna-workflow/` as their portable implementation.
+- Cursor discovers `.cursor/skills/` and `.agents/skills/`; use its `/` skill menu to select `faustyna-interview` or another `faustyna-*` skill.
+- Codex CLI and ChatGPT Codex discover the portable skill under `.agents/skills/`; select `faustyna-workflow` with `/skills`, then request an `interview` or another workflow stage. They do not guarantee a custom `/faustyna-*` command.
+- Herdr is an agent workspace/orchestrator, not the reasoning agent. Run a supported agent inside Herdr; that agent loads the appropriate adapter.
+- Any Agent Skills-compatible host can follow the portable core when its project instructions point to it.
 
 ## Security boundary
 

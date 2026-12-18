@@ -1,23 +1,30 @@
 FAUSTYNA PROJECT WORKFLOW — INSTALACJA I KOLEJNOŚĆ
 
-1. CO INSTALUJESZ
+1. INSTALACJA W ISTNIEJĄCYM PROJEKCIE
 
-W nowym projekcie wystarczy zainstalować JEDEN przenośny skill:
+Z katalogu głównego projektu, w którym chcesz użyć workflow, wykonaj:
 
-  npx skills add faustyna77/faustyna-project-workflow --skill faustyna-workflow --copy
+  WORKFLOW_TMP="$(mktemp -d)"
+  git clone --depth 1 https://github.com/faustyna77/faustyna_workflow_v3.git "$WORKFLOW_TMP"
 
-Repo jest prywatne, więc komputer musi być zalogowany na konto GitHub mające dostęp do faustyna77/faustyna-project-workflow.
+  mkdir -p .hermes .claude .opencode .cursor .agents/skills context/templates
+  cp -R "$WORKFLOW_TMP/.hermes/skills" .hermes/
+  cp -R "$WORKFLOW_TMP/.claude/skills" .claude/
+  cp -R "$WORKFLOW_TMP/.opencode/commands" .opencode/
+  cp -R "$WORKFLOW_TMP/.cursor/skills" .cursor/
+  cp -R "$WORKFLOW_TMP/.agents/skills/faustyna-workflow" .agents/skills/
+  cp "$WORKFLOW_TMP/context/templates/workflow-input.md" context/templates/
 
-Nie instalujesz osobno 10xDevs ani osobnych skillów workflow. Przenośny skill faustyna-workflow zawiera cały proces od pomysłu przez deploy.
-
-Zweryfikowano: npx skills wykrywa w tym repo skill "faustyna-workflow".
+  rm -rf "$WORKFLOW_TMP"
 
 2. CO ZALEŻY OD WYBRANEGO AGENTA
 
-- Hermes: po instalacji użyj /faustyna-workflow <etap> <project-id>.
-- OpenCode: użyj @faustyna-workflow <etap> <project-id> albo poproś: "Use faustyna-workflow, stage <etap>, for <project-id>."
-- Inny agent obsługujący Agent Skills: załaduj skill faustyna-workflow i podaj etap oraz project-id.
-- Herdr: nie wykonuje workflow sam. Uruchamiasz w Herdrze Hermes, OpenCode, Codex lub innego agenta; ten agent ładuje skill.
+- Hermes: uruchom `hermes skills trust`, rozpocznij nową sesję i użyj `/faustyna-interview <project-id>`; wszystkie `/faustyna-*` są dostępne.
+- Claude Code: po restarcie użyj `/faustyna-interview <project-id>`; adaptery w `.claude/skills/` udostępniają wszystkie etapy po slashu.
+- OpenCode: użyj `/faustyna-interview <project-id>`; komendy w `.opencode/commands/` ładują portable core z `.agents/skills/faustyna-workflow/`.
+- Cursor: w Agent chat wpisz `/`, wyszukaj `faustyna-interview`, wybierz skill i podaj project-id; pozostałe skille działają tak samo.
+- Codex CLI / ChatGPT Codex: wybierz `faustyna-workflow` przez `/skills`, potem poproś o `interview <project-id>`; Codex nie gwarantuje osobnego custom slash-commandu.
+- Herdr: nie wykonuje workflow sam. Uruchamiasz w Herdrze Hermes, Claude Code, OpenCode, Codex lub innego agenta; ten agent ładuje skill.
 
 3. KOLEJNOŚĆ ETAPÓW
 
