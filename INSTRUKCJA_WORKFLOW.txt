@@ -1,0 +1,173 @@
+FAUSTYNA PROJECT WORKFLOW — INSTALACJA I KOLEJNOŚĆ
+
+1. CO INSTALUJESZ
+
+W nowym projekcie wystarczy zainstalować JEDEN przenośny skill:
+
+  npx skills add faustyna77/faustyna-project-workflow --skill faustyna-workflow --copy
+
+Repo jest prywatne, więc komputer musi być zalogowany na konto GitHub mające dostęp do faustyna77/faustyna-project-workflow.
+
+Nie instalujesz osobno 10xDevs ani osobnych skillów workflow. Przenośny skill faustyna-workflow zawiera cały proces od pomysłu przez deploy.
+
+Zweryfikowano: npx skills wykrywa w tym repo skill "faustyna-workflow".
+
+2. CO ZALEŻY OD WYBRANEGO AGENTA
+
+- Hermes: po instalacji użyj /faustyna-workflow <etap> <project-id>.
+- OpenCode: użyj @faustyna-workflow <etap> <project-id> albo poproś: "Use faustyna-workflow, stage <etap>, for <project-id>."
+- Inny agent obsługujący Agent Skills: załaduj skill faustyna-workflow i podaj etap oraz project-id.
+- Herdr: nie wykonuje workflow sam. Uruchamiasz w Herdrze Hermes, OpenCode, Codex lub innego agenta; ten agent ładuje skill.
+
+3. KOLEJNOŚĆ ETAPÓW
+
+Każdy etap zapisuje plik do:
+
+  context/projects/<project-id>/
+
+Następny etap czyta poprzednie pliki. Nie przeskakuj etapów, chyba że workflow wyraźnie zaznaczy brak zastosowania.
+
+1) START
+
+  faustyna-workflow start <project-id> [publiczny-link]
+
+Przykłady:
+
+  faustyna-workflow start moja-apka https://linear.app
+  faustyna-workflow start moja-apka
+
+Z linkiem: źródłem jest publiczna aplikacja jako inspiracja.
+Bez linku: agent pyta, czy rozpocząć wywiad od zera.
+
+Wynik: intake.md
+
+2) RESEARCH
+
+  faustyna-workflow research <project-id>
+
+Z linkiem: obserwacje publicznych ekranów, funkcji i UX, bez kopiowania kodu ani obchodzenia logowania.
+Bez linku: wywiad o użytkowniku, problemie, MVP i non-goals.
+
+Wynik: research.md
+
+3) SHAPE
+
+  faustyna-workflow shape <project-id>
+
+Ustalasz własny produkt: persona, problem, MVP flow, funkcje, różnice względem inspiracji i non-goals.
+
+Wynik: product-brief.md
+
+4) DESIGN
+
+  faustyna-workflow design <project-id> [figma-url]
+
+Ustalasz widok ekran po ekranie: layout, komponenty, stany, mobile/desktop, dostępność i tokeny wizualne.
+Figma jest opcjonalna. Jeśli nie masz skonfigurowanego Figma MCP, nadal możesz prowadzić design ręcznie i zapisać decyzje w briefie.
+
+Wynik: design-brief.md
+
+5) STACK
+
+  faustyna-workflow stack <project-id>
+
+Wybierasz i zatwierdzasz stack, auth, bazę, testy, CI/CD, hosting, budżet i target deployu.
+
+Wynik: technical-foundation.md
+
+6) PLAN
+
+  faustyna-workflow plan <project-id>
+
+Powstaje plan implementacji z fazami, testami i kryteriami odbioru.
+
+Wynik: implementation-plan.md
+
+7) BOOTSTRAP
+
+  faustyna-workflow bootstrap <project-id>
+
+Wybierasz docelowy katalog aplikacji. Agent pokazuje komendę i zakres zmian, czeka na potwierdzenie, a potem tworzy szkielet projektu i uruchamia bazową weryfikację.
+
+Wynik: bootstrap.md
+
+8) IMPLEMENT — POWTARZASZ DLA KAŻDEJ FAZY
+
+  faustyna-workflow implement <project-id> [faza]
+
+Agent realizuje jedną fazę planu, uruchamia testy i aktualizuje postęp. Powtarzaj ten etap, aż wszystkie fazy będą ukończone.
+
+Wynik: progress.md
+
+9) VERIFY
+
+  faustyna-workflow verify <project-id>
+
+Uruchamia wymagane testy, build i — gdy potrzebne — weryfikację UI. Tylko sukces tworzy zgodę na deploy.
+
+Wynik: verification.md
+
+10) DEPLOY
+
+  faustyna-workflow deploy <project-id>
+
+Agent najpierw pokazuje dostawcę, region, koszt, repo/branch, action oraz oczekiwany URL. Wdrożenie uruchamia dopiero po Twoim wyraźnym potwierdzeniu.
+
+Wynik: deployment.md
+
+3A) INTERVIEW — JEDEN START CAŁEGO PROCESU
+
+Dla nowego produktu uruchom:
+
+  /faustyna-interview <project-id>
+
+Skill prowadzi jeden pełny wywiad, tworzy `context/projects/<project-id>/workflow-input.md` i `interview.md`, a następnie przekazuje komplet odpowiedzi do autopilota. Agent tworzy kolejne kontrakty od START przez PLAN, wykonuje bootstrap, implementację w pętli testów oraz VERIFY. Dla dokładnie wskazanego środowiska testowego lub stagingowego może automatycznie wdrożyć aplikację, gdy input ma `auto_deploy: yes` oraz zgodny provider, projekt, branch, region, limit kosztu i URL. Zatrzyma się przy brakującej lub sprzecznej decyzji, nieudanej bramce jakości, zmianie targetu albo deployu produkcyjnym.
+
+3B) AUTOPILOT — GOTOWY BRIEF ZAMIAST WYWIADU
+
+Jeśli masz już kompletny input, skopiuj:
+
+  context/templates/workflow-input.md
+
+do:
+
+  context/projects/<project-id>/workflow-input.md
+
+Wypełnij go decyzjami o produkcie, MVP, designie, stacku, testach, hostingu i zakresie pracy, a następnie uruchom:
+
+  /faustyna-autopilot <project-id>
+
+Agent tworzy standardowe artefakty od START do PLAN bez powtarzania odpowiedzianych pytań. `scope: through-verify` i jawne zgody na bootstrap oraz implementację pozwalają mu przejść dalej aż do VERIFY. Dla `scope: through-deploy` automatyczny deploy jest dozwolony tylko dla dokładnie zgodnego targetu test/staging z `auto_deploy: yes`; produkcja, zmiana targetu, brak pola albo nowa płatna usługa wymagają świeżego potwierdzenia. Jeśli brakuje decyzji lub brief jest sprzeczny, agent zapisze blocker w autopilot-log.md i zatrzyma się na najmniejszym wymaganym pytaniu.
+
+4. CZY TRZEBA COŚ DODATKOWO INSTALOWAĆ?
+
+Nie jako część workflow. Jedna instalacja npx skills wystarcza dla procedury.
+
+Na konkretnych etapach mogą być potrzebne narzędzia zależne od projektu:
+
+- browser/web access — jeśli analizujesz link do aplikacji;
+- Figma MCP — tylko gdy chcesz, aby agent czytał lub zmieniał canvas Figma;
+- Node, Python, Docker lub inne runtime — zależnie od stacku wybranego w etapie STACK;
+- CLI dostawcy hostingu i login do niego — dopiero przy DEPLOY;
+- GitHub login — tylko gdy bootstrap/deploy wymaga repo lub CI.
+
+To są integracje techniczne, nie kolejne skille workflow.
+
+5. HERMESOWE SKRÓTY
+
+W repo workflow istnieją też krótkie komendy Hermes:
+
+  /faustyna-start
+  /faustyna-research
+  /faustyna-shape
+  /faustyna-design
+  /faustyna-stack
+  /faustyna-plan
+  /faustyna-bootstrap
+  /faustyna-implement
+  /faustyna-verify
+  /faustyna-deploy
+  /faustyna-autopilot
+  /faustyna-interview
+
+Obecne npx skills instaluje przenośny core faustyna-workflow, a nie osobne skróty Hermes. Dla nowego produktu używasz `interview`; do wznowienia kompletnego briefu używasz `autopilot`.
