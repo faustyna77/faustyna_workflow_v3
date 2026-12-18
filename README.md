@@ -40,7 +40,23 @@ The portable `/faustyna-workflow` skill uses the same ten stages.
 
 Each project has durable artifacts in `context/projects/<project-id>/`. The workflow stops after every normal stage so the user can review and approve the next decision.
 
-## Installation in an existing project
+## Quick start — one command
+
+From the root of a project, install the complete workflow for Hermes with one command:
+
+```bash
+npx skills add faustyna77/faustyna_workflow_v3 --skill 'faustyna-*' --agent hermes-agent --copy -y
+```
+
+It installs all 13 skills, including `/faustyna-interview`, `/faustyna-autopilot`, and every lifecycle stage. Start a fresh Hermes session, then run:
+
+```text
+/faustyna-interview <project-id>
+```
+
+The command uses the open `skills` CLI and requires Node.js 22.20 or later. For another supported host, replace `hermes-agent` with its agent ID, for example `claude-code`, `opencode`, `cursor`, or `codex`.
+
+## Manual installation in an existing project
 
 From the root of the project where you want to use the workflow, install the portable core, the input template, and every native adapter:
 

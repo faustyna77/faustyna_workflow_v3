@@ -1,6 +1,20 @@
 FAUSTYNA PROJECT WORKFLOW — INSTALACJA I KOLEJNOŚĆ
 
-1. INSTALACJA W ISTNIEJĄCYM PROJEKCIE
+1. SZYBKI START — JEDNA KOMENDA
+
+W katalogu głównym nowego projektu uruchom:
+
+  npx skills add faustyna77/faustyna_workflow_v3 --skill 'faustyna-*' --agent hermes-agent --copy -y
+
+Polecenie instaluje 13 skilli workflow, w tym `/faustyna-interview`, `/faustyna-autopilot` oraz wszystkie etapy. Wymaga Node.js 22.20 lub nowszego.
+
+Uruchom nową sesję Hermes i wpisz:
+
+  /faustyna-interview <project-id>
+
+Dla Claude Code, OpenCode, Cursor lub Codex zamień `hermes-agent` odpowiednio na `claude-code`, `opencode`, `cursor` albo `codex`.
+
+2. RĘCZNA INSTALACJA W ISTNIEJĄCYM PROJEKCIE
 
 Z katalogu głównego projektu, w którym chcesz użyć workflow, wykonaj:
 
@@ -17,7 +31,7 @@ Z katalogu głównego projektu, w którym chcesz użyć workflow, wykonaj:
 
   rm -rf "$WORKFLOW_TMP"
 
-2. CO ZALEŻY OD WYBRANEGO AGENTA
+3. CO ZALEŻY OD WYBRANEGO AGENTA
 
 - Hermes: uruchom `hermes skills trust`, rozpocznij nową sesję i użyj `/faustyna-interview <project-id>`; wszystkie `/faustyna-*` są dostępne.
 - Claude Code: po restarcie użyj `/faustyna-interview <project-id>`; adaptery w `.claude/skills/` udostępniają wszystkie etapy po slashu.
@@ -26,7 +40,7 @@ Z katalogu głównego projektu, w którym chcesz użyć workflow, wykonaj:
 - Codex CLI / ChatGPT Codex: wybierz `faustyna-workflow` przez `/skills`, potem poproś o `interview <project-id>`; Codex nie gwarantuje osobnego custom slash-commandu.
 - Herdr: nie wykonuje workflow sam. Uruchamiasz w Herdrze Hermes, Claude Code, OpenCode, Codex lub innego agenta; ten agent ładuje skill.
 
-3. KOLEJNOŚĆ ETAPÓW
+4. KOLEJNOŚĆ ETAPÓW
 
 Każdy etap zapisuje plik do:
 

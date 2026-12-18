@@ -52,6 +52,13 @@ class CrossAgentAdapterTests(unittest.TestCase):
         ):
             self.assertIn(path, content)
 
+        self.assertIn(
+            "npx skills add faustyna77/faustyna_workflow_v3",
+            content,
+        )
+        self.assertIn("--agent hermes-agent", content)
+        self.assertIn("--skill 'faustyna-*'", content)
+
     def test_generated_adapters_are_in_sync(self):
         result = subprocess.run(
             [sys.executable, "scripts/sync-agent-adapters.py", "--check"],
